@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Srinivasa Ramanujan — The Notebook Archive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,500&family=Spectral:ital,wght@0,400;0,500;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F7F1E1;
+    --paper-dark:#EFE6CE;
+    --ink:#1A1410;
+    --ink-soft:#4a3f35;
+    --seal:#8B3A2F;
+    --gold:#B8912F;
+    --green:#3D5A4A;
+    --rule: rgba(26,20,16,0.18);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Spectral', serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(139,58,47,0.03) 0%, transparent 40%),
+      radial-gradient(circle at 80% 70%, rgba(61,90,74,0.03) 0%, transparent 40%);
+    pointer-events:none;
+    z-index:0;
+  }
+  .paper-texture{
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 27px, rgba(26,20,16,0.025) 28px);
+  }
+  h1,h2,h3{ font-family:'Fraunces', serif; font-weight:600; letter-spacing:-0.01em; }
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--seal);
+  }
+  a{color:inherit;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 32px;}
+
+  /* NAV */
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(247,241,225,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--rule);
+  }
+  nav .wrap{ display:flex; align-items:center; justify-content:space-between; height:74px;}
+  .brand{ display:flex; align-items:center; gap:12px; font-family:'Fraunces',serif; font-weight:600; font-size:1.05rem;}
+  .brand .mark{
+    width:34px; height:34px; border:1.5px solid var(--ink);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Fraunces',serif; font-style:italic; font-size:1.1rem; color:var(--seal);
+    border-radius:50%;
+    transform:rotate(-6deg);
+  }
+  .navlinks{ display:flex; gap:34px; font-size:0.88rem;}
+  .navlinks a{ text-decoration:none; position:relative; padding-bottom:4px;}
+  .navlinks a::after{
+    content:""; position:absolute; left:0; bottom:0; width:0; height:1px;
+    background:var(--seal); transition:width .25s ease;
+  }
+  .navlinks a:hover::after{ width:100%; }
+  .navtoggle{ display:none; background:none; border:none; font-size:1.5rem; cursor:pointer; color:var(--ink);}
+
+  /* HERO */
+  .hero{ position:relative; padding:86px 0 60px; }
+  .hero-grid{ display:grid; grid-template-columns:1.15fr 0.85fr; gap:56px; align-items:center;}
+  .hero .eyebrow{ margin-bottom:18px; display:flex; align-items:center; gap:10px;}
+  .hero .eyebrow::before{ content:""; width:26px; height:1px; background:var(--seal);}
+  h1.title{ font-size:clamp(2.6rem, 5.4vw, 4.4rem); line-height:0.98; margin-bottom:22px;}
+  h1.title em{ font-style:italic; color:var(--seal); font-weight:500;}
+  .hero p.lede{ font-size:1.18rem; color:var(--ink-soft); max-width:46ch; margin-bottom:34px;}
+  .hero-cta{ display:flex; gap:16px; flex-wrap:wrap;}
+  .btn{
+    font-family:'JetBrains Mono', monospace; font-size:0.78rem; letter-spacing:0.06em;
+    text-transform:uppercase; text-decoration:none; padding:15px 26px;
+    display:inline-block; border-radius:2px; transition:all .2s ease;
+  }
+  .btn-fill{ background:var(--ink); color:var(--paper); }
+  .btn-fill:hover{ background:var(--seal); }
+  .btn-line{ border:1px solid var(--ink); color:var(--ink);}
+  .btn-line:hover{ background:var(--ink); color:var(--paper);}
+
+  .hero-portrait{ position:relative; }
+  .portrait-card{
+    background:var(--paper-dark);
+    border:1px solid var(--rule);
+    padding:14px 14px 40px;
+    position:relative;
+    box-shadow: 6px 6px 0 rgba(26,20,16,0.06);
+    transform:rotate(1.2deg);
+  }
+  .portrait-card img{ width:100%; display:block; filter:sepia(28%) contrast(1.02); }
+  .portrait-caption{
+    font-family:'JetBrains Mono', monospace; font-size:0.68rem; color:var(--ink-soft);
+    position:absolute; bottom:14px; left:14px; letter-spacing:0.04em;
+  }
+  .washer{
+    position:absolute; top:-18px; right:-18px;
+    width:56px; height:56px; border-radius:50%;
+    background:var(--seal); color:var(--paper);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Fraunces',serif; font-style:italic; font-size:0.8rem;
+    transform:rotate(-14deg);
+    text-align:center; line-height:1.15; padding:4px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.25);
+  }
+
+  /* MARGIN LAYOUT (signature element) */
+  .margin-section{ position:relative; padding:90px 0; border-top:1px solid var(--rule);}
+  .margin-layout{ display:grid; grid-template-columns:200px 1fr; gap:50px;}
+  .margin-col{ position:relative; border-right:1px dashed var(--rule); padding-right:30px;}
+  .margin-note{ margin-bottom:56px; }
+  .margin-note .date{ font-family:'JetBrains Mono', monospace; font-size:0.7rem; color:var(--seal); display:block; margin-bottom:6px;}
+  .margin-note p{ font-size:0.86rem; color:var(--ink-soft); font-style:italic;}
+  .section-head{ margin-bottom:44px; max-width:60ch;}
+  .section-head h2{ font-size:clamp(1.9rem,3.4vw,2.6rem); margin-bottom:14px;}
+  .section-head p{ color:var(--ink-soft); font-size:1.02rem;}
+
+  /* TIMELINE */
+  .timeline-item{
+    display:grid; grid-template-columns:110px 1fr; gap:28px;
+    padding:26px 0; border-bottom:1px solid var(--rule);
+  }
+  .timeline-item:first-child{ padding-top:0;}
+  .timeline-year{ font-family:'Fraunces',serif; font-size:1.5rem; font-weight:600; color:var(--seal);}
+  .timeline-item h3{ font-size:1.15rem; margin-bottom:6px;}
+  .timeline-item p{ color:var(--ink-soft); font-size:0.97rem; max-width:64ch;}
+
+  /* DISCOVERIES GRID */
+  .discoveries{ padding:90px 0; border-top:1px solid var(--rule); background:var(--paper-dark);}
+  .card-grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:2px; background:var(--rule); border:1px solid var(--rule);}
+  .disc-card{
+    background:var(--paper-dark); padding:34px 28px; min-height:230px;
+    display:flex; flex-direction:column; justify-content:space-between;
+    transition:background .2s ease;
+  }
+  .disc-card:hover{ background:var(--paper);}
+  .disc-card .tag{ font-family:'JetBrains Mono',monospace; font-size:0.66rem; color:var(--green); letter-spacing:0.08em; text-transform:uppercase; margin-bottom:14px; display:block;}
+  .disc-card .formula{ font-family:'JetBrains Mono', monospace; font-size:1.05rem; color:var(--ink); margin-bottom:16px; overflow-x:auto;}
+  .disc-card h3{ font-size:1.02rem; font-weight:600; margin-bottom:6px; font-family:'Spectral',serif;}
+  .disc-card p{ font-size:0.86rem; color:var(--ink-soft);}
+
+  /* QUOTE / FAITH */
+  .quote-section{ padding:100px 0; text-align:center; position:relative;}
+  .quote-section blockquote{
+    font-family:'Fraunces',serif; font-style:italic; font-weight:500;
+    font-size:clamp(1.5rem,3.2vw,2.3rem); max-width:820px; margin:0 auto 24px;
+    line-height:1.35;
+  }
+  .quote-section cite{ font-family:'JetBrains Mono',monospace; font-size:0.78rem; color:var(--ink-soft); font-style:normal;}
+  .namagiri{
+    width:44px; height:44px; margin:0 auto 30px; border:1px solid var(--gold); border-radius:50%;
+    display:flex; align-items:center; justify-content:center; color:var(--gold); font-family:'Fraunces',serif; font-style:italic;
+  }
+
+  /* NOTEBOOKS */
+  .notebooks{ padding:90px 0; border-top:1px solid var(--rule);}
+  .nb-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:28px; margin-top:20px;}
+  .nb-card{
+    border:1px solid var(--rule); padding:32px 26px; position:relative; background:var(--paper);
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .nb-card:hover{ transform:translateY(-4px); box-shadow:5px 8px 0 rgba(26,20,16,0.08);}
+  .nb-card .seal-num{
+    font-family:'Fraunces',serif; font-style:italic; font-size:2.4rem; color:var(--rule); position:absolute; top:14px; right:20px;
+  }
+  .nb-card h3{ font-size:1.15rem; margin-bottom:10px;}
+  .nb-card p{ font-size:0.9rem; color:var(--ink-soft); margin-bottom:14px;}
+  .nb-card .meta{ font-family:'JetBrains Mono',monospace; font-size:0.7rem; color:var(--seal);}
+  .lost-nb{ background:var(--ink); color:var(--paper); border-color:var(--ink);}
+  .lost-nb p{ color:#cfc4b0;}
+  .lost-nb .seal-num{ color:rgba(247,241,225,0.15);}
+
+  /* STATS STRIP */
+  .stats-strip{
+    border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+    background:var(--ink); color:var(--paper);
+  }
+  .stats-strip .wrap{ display:grid; grid-template-columns:repeat(4,1fr); }
+  .stat{ padding:38px 20px; text-align:center; border-right:1px solid rgba(247,241,225,0.12);}
+  .stat:last-child{ border-right:none;}
+  .stat .num{ font-family:'Fraunces',serif; font-size:2rem; color:var(--gold); margin-bottom:4px;}
+  .stat .label{ font-family:'JetBrains Mono',monospace; font-size:0.7rem; letter-spacing:0.06em; text-transform:uppercase; color:#cfc4b0;}
+
+  /* FOOTER */
+  footer{ padding:60px 0 40px; text-align:center;}
+  footer p{ font-family:'JetBrains Mono',monospace; font-size:0.72rem; color:var(--ink-soft);}
+
+  /* responsive */
+  @media (max-width:900px){
+    .hero-grid{ grid-template-columns:1fr;}
+    .hero-portrait{ order:-1; max-width:380px; margin:0 auto;}
+    .margin-layout{ grid-template-columns:1fr;}
+    .margin-col{ display:flex; gap:24px; overflow-x:auto; border-right:none; border-bottom:1px dashed var(--rule); padding:0 0 24px;}
+    .margin-note{ margin-bottom:0; min-width:200px;}
+    .card-grid{ grid-template-columns:1fr;}
+    .nb-grid{ grid-template-columns:1fr;}
+    .stats-strip .wrap{ grid-template-columns:repeat(2,1fr);}
+    .stat{ border-bottom:1px solid rgba(247,241,225,0.12);}
+    .navlinks{ display:none;}
+    .navtoggle{ display:block;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{transition:none !important;}
+  }
+  :focus-visible{ outline:2px solid var(--seal); outline-offset:3px;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand"><span class="mark">ॐ</span> The Ramanujan Archive</div>
+    <div class="navlinks">
+      <a href="#life">Life</a>
+      <a href="#discoveries">Discoveries</a>
+      <a href="#faith">Faith</a>
+      <a href="#notebooks">Notebooks</a>
+      <a href="#legacy">Legacy</a>
+    </div>
+    <button class="navtoggle" aria-label="menu">☰</button>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Kumbakonam, 1887 — Cambridge, 1920</div>
+      <h1 class="title">A mind that <em>saw</em><br>infinity before<br>it could prove it.</h1>
+      <p class="lede">Srinivasa Ramanujan arrived at Cambridge with almost no formal training and three notebooks of results — some already known, some centuries ahead, a few still unproven today. This is a working archive of that mind: his life, his devotion, and the mathematics he said Namagiri wrote on his tongue.</p>
+      <div class="hero-cta">
+        <a href="#discoveries" class="btn btn-fill">Read the Notebooks</a>
+        <a href="#life" class="btn btn-line">Follow His Life</a>
+      </div>
+    </div>
+    <div class="hero-portrait">
+      <div class="portrait-card">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/8/82/Srinivasa_Ramanujan_-_OPC_-_1.jpg" alt="Portrait of Srinivasa Ramanujan" onerror="this.style.display='none'">
+        <div class="portrait-caption">S. RAMANUJAN, F.R.S. — TRINITY COLLEGE, 1919</div>
+      </div>
+      <div class="washer">est.<br>1729</div>
+    </div>
+  </div>
+</section>
+
+<section class="stats-strip">
+  <div class="wrap">
+    <div class="stat"><div class="num">3,900+</div><div class="label">Results Recorded</div></div>
+    <div class="stat"><div class="num">3</div><div class="label">Notebooks</div></div>
+    <div class="stat"><div class="num">1</div><div class="label">Lost Notebook, Found 1976</div></div>
+    <div class="stat"><div class="num">32</div><div class="label">Years Lived</div></div>
+  </div>
+</section>
+
+<section class="margin-section" id="life">
+  <div class="wrap margin-layout">
+    <div class="margin-col">
+      <div class="margin-note">
+        <span class="date">1887</span>
+        <p>Born in Erode, raised in Kumbakonam, in a household devoted to the goddess Namagiri.</p>
+      </div>
+      <div class="margin-note">
+        <span class="date">1903</span>
+        <p>Borrows Carr's "Synopsis of Elementary Results" — 5,000 theorems, no proofs. It becomes his method.</p>
+      </div>
+      <div class="margin-note">
+        <span class="date">1913</span>
+        <p>Writes to G. H. Hardy at Cambridge. Hardy calls the letter "the most remarkable I have ever received."</p>
+      </div>
+    </div>
+    <div>
+      <div class="section-head">
+        <span class="eyebrow">The Life</span>
+        <h2>Five years, from a clerk's ledger to the Royal Society.</h2>
+        <p>He worked as an accounts clerk in Madras while filling notebooks in his spare hours. What follows is the arc that took him from there to Trinity College — and back home to die at thirty-two, still producing mathematics from his sickbed.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">1912</div>
+        <div><h3>A clerk at the Madras Port Trust</h3><p>His employer, noticing the notebooks, encourages him to write to mathematicians in England. Two ignore him.</p></div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">1914</div>
+        <div><h3>Cambridge</h3><p>Hardy and Littlewood bring him to Trinity College. Hardy later ranks his own mathematical judgment against Ramanujan's raw insight as a study in contrasts — training versus instinct.</p></div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">1918</div>
+        <div><h3>Fellow of the Royal Society</h3><p>Elected at 31 — one of the youngest Fellows in the Society's history, and the first Indian mathematician so honoured.</p></div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">1919–20</div>
+        <div><h3>Return to India, and the last notebook</h3><p>Ill with what was likely hepatic amoebiasis, he returns to Kumbakonam and spends his final months recording the mock theta functions — work so far ahead of its time it wasn't fully understood for over sixty years.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="discoveries" id="discoveries">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Selected Results</span>
+      <h2>A working page from the archive</h2>
+      <p>Six results, spanning six of his major fields — chosen not for difficulty but for how clearly each one shows his instinct at work.</p>
+    </div>
+    <div class="card-grid">
+      <div class="disc-card">
+        <div><span class="tag">Partitions · 1919</span><div class="formula">p(5n+4) ≡ 0 (mod 5)</div></div>
+        <div><h3>Partition Congruences</h3><p>An entire family of numbers whose partition counts fall into hidden divisibility patterns.</p></div>
+      </div>
+      <div class="disc-card">
+        <div><span class="tag">Infinite Series · 1914</span><div class="formula">1/π = 2√2/9801 · Σ (4n)!(1103+26390n) / (n!)⁴396⁴ⁿ</div></div>
+        <div><h3>The 1/π Series</h3><p>Converges so fast that a single term already gives eight correct digits of π.</p></div>
+      </div>
+      <div class="disc-card">
+        <div><span class="tag">Modular Forms · 1916</span><div class="formula">Δ(q) = q∏(1−qⁿ)²⁴ = Σ τ(n)qⁿ</div></div>
+        <div><h3>The Tau Function</h3><p>Coefficients from a modular form that later turned out to govern deep questions in number theory.</p></div>
+      </div>
+      <div class="disc-card">
+        <div><span class="tag">Mock Theta · c.1920</span><div class="formula">f(q) = Σ qⁿ² / (−q;q²)ₙ</div></div>
+        <div><h3>Mock Theta Functions</h3><p>Written in his final year, unclassified until Zwegers' 2002 thesis showed they were shadows of true modular forms.</p></div>
+      </div>
+      <div class="disc-card">
+        <div><span class="tag">Number Theory · 1913</span><div class="formula">x² + 7 = 2ⁿ</div></div>
+        <div><h3>The Ramanujan–Nagell Equation</h3><p>He posed it; Nagell proved twelve years later it has exactly five solutions.</p></div>
+      </div>
+      <div class="disc-card">
+        <div><span class="tag">Continued Fractions · 1914</span><div class="formula">R(q) = q^(1/5) / (1+ q/(1+ q²/(1+ …)))</div></div>
+        <div><h3>The Rogers–Ramanujan Continued Fraction</h3><p>A single formula so unexpected that Hardy said no one else could have written it down.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="quote-section" id="faith">
+  <div class="wrap">
+    <div class="namagiri">ऋ</div>
+    <span class="eyebrow">On Faith and Mathematics</span>
+    <blockquote style="margin-top:20px;">"An equation for me has no meaning unless it expresses a thought of God."</blockquote>
+    <cite>— Srinivasa Ramanujan, on the goddess Namagiri, to whom he credited many of his results</cite>
+  </div>
+</section>
+
+<section class="notebooks" id="notebooks">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">The Archive</span>
+      <h2>Four notebooks, one lifetime</h2>
+      <p>Written without access to a research library, verified over the following century by mathematicians who are, in some cases, still working through them.</p>
+    </div>
+    <div class="nb-grid">
+      <div class="nb-card">
+        <div class="seal-num">I</div>
+        <h3>Notebook One</h3>
+        <p>351 pages, begun around 1903. His earliest recorded results — dense, unindexed, unpolished.</p>
+        <div class="meta">C.1903–1907</div>
+      </div>
+      <div class="nb-card">
+        <div class="seal-num">II</div>
+        <h3>Notebooks Two &amp; Three</h3>
+        <p>A more organized re-working of the first, expanded with new identities discovered before he left for England.</p>
+        <div class="meta">C.1907–1913</div>
+      </div>
+      <div class="nb-card lost-nb">
+        <div class="seal-num">IV</div>
+        <h3>The Lost Notebook</h3>
+        <p>140 pages found in a box at Trinity College in 1976 by George Andrews — written in the last year of his life. Still yielding new proofs today.</p>
+        <div class="meta">Rediscovered 1976</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="margin-section" id="legacy" style="padding-top:0;">
+  <div class="wrap">
+    <div class="section-head" style="max-width:100%;">
+      <span class="eyebrow">Legacy</span>
+      <h2>Still unfolding, a century later</h2>
+      <p style="max-width:70ch;">His birthday, December 22, is observed in India as National Mathematics Day. The mock theta functions he wrote while dying now sit at the center of research into black hole entropy and string theory — a use he could not have imagined and would, by his own account, have called a thought of God finding its way into physics.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>THE RAMANUJAN ARCHIVE — A TRIBUTE PROJECT · BUILT FOR EDUCATIONAL USE</p>
+</footer>
+
+</body>
+</html>
